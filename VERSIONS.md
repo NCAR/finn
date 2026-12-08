@@ -12,6 +12,11 @@ v2.9.1: uses v2.5 emission factors
 
 v2.9.2: uses updated emission factors based on NEIVA 
 
+### FINNv2.7
+
+Specifically for the ASIA-AQ field experiment Feb-Mar 2024, including geostationary satellite
+detections to determine hourly emissions.
+
 ### FINNv2.5
 
 v2.5.2: tagged version for [Wiedynmyer 2013](https://doi.org/10.5194/egusphere-2023-124); libraries in preprocessors updated
