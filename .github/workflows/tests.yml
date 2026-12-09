@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+  # publish.yml calls this workflow before it uploads to PyPI
+  workflow_call:
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # pyhdf has no wheel for all macOS versions. When pip must build it
+      # from source, it needs the HDF4 C libraries.
+      - name: Install HDF4 (macOS)
+        if: runner.os == 'macOS'
+        run: brew install hdf4
+
+      - name: Install this package
+        run: pip install '.[test]'
+
+      - name: Run tests
+        run: pytest -v
+
+      - name: Run the command-line tools
+        run: |
+          finn-nrt --help
+          finn-raster --help
