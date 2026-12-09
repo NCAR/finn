@@ -27,12 +27,6 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
 
-      # pyhdf has no wheel for all macOS versions. When pip must build it
-      # from source, it needs the HDF4 C libraries.
-      - name: Install HDF4 (macOS)
-        if: runner.os == 'macOS'
-        run: brew install hdf4
-
       - name: Install this package
         run: pip install '.[test]'
 
