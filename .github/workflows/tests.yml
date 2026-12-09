@@ -17,7 +17,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        # pyhdf has no wheels for Python 3.15. Only Ubuntu can build it from
+        # source, because only Ubuntu has an HDF4 package for it.
+        exclude:
+          - os: macos-latest
+            python-version: "3.15"
+          - os: windows-latest
+            python-version: "3.15"
 
     steps:
       - uses: actions/checkout@v7
@@ -26,6 +33,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
+
+      - name: Install HDF4 (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libhdf4-dev libjpeg-dev
 
       - name: Install this package
         run: pip install '.[test]'
