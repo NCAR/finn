@@ -36,7 +36,7 @@ jobs:
     # PyPI trusted publishing uses this environment name
     environment:
       name: pypi
-      url: https://pypi.org/p/finn_py
+      url: https://pypi.org/p/finn
     permissions:
       id-token: write
 
