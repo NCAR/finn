@@ -1,8 +1,11 @@
 [project]
-name = "finn_py"
-version = "0.1.0"
+name = "finn"
+version = "2.9.2"
 description = "Pure-Python rewrite of the FINN preprocessor (no PostgreSQL)"
-requires-python = ">=3.10"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.24",
     "pandas>=2.0",
@@ -18,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 parallel = ["dask[distributed]>=2024.1"]
+test = ["pytest>=7"]
 
 # System libs:
 #   pyhdf needs the HDF4 C libraries (libdf, libmfhdf, libjpeg).
@@ -29,6 +33,18 @@ parallel = ["dask[distributed]>=2024.1"]
 finn-nrt = "finn_py.cli:nrt_main"
 finn-raster = "finn_py.cli:raster_main"
 
+[project.urls]
+Homepage = "https://github.com/NCAR/finn"
+Issues = "https://github.com/NCAR/finn/issues"
+
+[tool.setuptools]
+# Only finn_py is the package. scripts/, notebooks/, casper_jobs/ and
+# finn2_inputs/ stay out of the wheel.
+packages = ["finn_py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
