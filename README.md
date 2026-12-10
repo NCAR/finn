@@ -1,5 +1,7 @@
 # finn_py — pure-Python FINN toolkit
 
+FINN is the Fire INventory from NCAR.
+
 A Python reimplementation of the FINN2 wildfire-emissions preprocessor
 (no PostgreSQL / PostGIS / psql / IDL dependency), plus companion tools
 for calculating emissions, gridding onto regular or unstructured grids,
