@@ -5,7 +5,7 @@ The description of FINNv2 was published in Wiedinmyer et al. (2023): https://gmd
 
 Emissions calculated with FINN are freely available from NSF NCAR. For more information visit the ACOM/NCAR FINN webpage: https://www2.acom.ucar.edu/modeling/finn-fire-inventory-ncar and the FINN wiki: https://wiki.ucar.edu/spaces/FINN/pages/405569991/FINN+Home
 
-See `VERSIONS.md` for more information about past versions now available as tags.
+See `VERSIONS.md` for more information about past versions now available as branches.
 
 A Python reimplementation of the FINN2 wildfire-emissions preprocessor
 (no PostgreSQL / PostGIS / psql / IDL dependency) has been created: finn_py.
