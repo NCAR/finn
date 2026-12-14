@@ -21,6 +21,14 @@ mapping of what was replaced with what.
 
 ## Install
 
+Install the `finn_py` package from PyPI:
+
+```bash
+pip install ncar-finn
+```
+
+To install from source:
+
 ```bash
 # system libs (HDF4 — GDAL's HDF4 driver is usually missing)
 sudo apt install libhdf4-dev libjpeg-dev       # Debian/Ubuntu
