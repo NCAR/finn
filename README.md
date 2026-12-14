@@ -1,5 +1,11 @@
 # FINN: Fire INventory from NCAR
 
+[![GitHub Releases](https://img.shields.io/github/release/NCAR/finn.svg)](https://github.com/NCAR/finn/releases)
+[![License](https://img.shields.io/github/license/NCAR/finn.svg)](https://github.com/NCAR/finn/blob/main/LICENSE)
+[![Tests](https://github.com/NCAR/finn/actions/workflows/tests.yml/badge.svg)](https://github.com/NCAR/finn/actions/workflows/tests.yml)
+[![Publish to PyPI](https://github.com/NCAR/finn/actions/workflows/publish.yml/badge.svg)](https://github.com/NCAR/finn/actions/workflows/publish.yml)
+[![PyPI version](https://badge.fury.io/py/ncar-finn.svg)](https://pypi.org/p/ncar-finn)
+
 The Fire Inventory from NCAR (FINN) model calculates open fire emissions of trace gases and aerosols based on satellite detections of thermal anomalies.  
 The description of FINNv2 was published in Wiedinmyer et al. (2023): https://gmd.copernicus.org/articles/16/3873/2023/
 
@@ -20,6 +26,14 @@ See `DESIGN.md` for the design decisions and the table-by-table
 mapping of what was replaced with what.
 
 ## Install
+
+Install the `finn_py` package from PyPI:
+
+```bash
+pip install ncar-finn
+```
+
+To install from source:
 
 ```bash
 # system libs (HDF4 — GDAL's HDF4 driver is usually missing)
