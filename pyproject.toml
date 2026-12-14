@@ -1,5 +1,5 @@
 [project]
-name = "finn"
+name = "finn_py"
 version = "2.9.2"
 description = "Pure-Python rewrite of the FINN preprocessor (no PostgreSQL)"
 readme = "README.md"
